@@ -34,4 +34,5 @@ python3 -m unittest discover -s tests -v    # 13 testes
 ## Comece por aqui
 
 - [`docs/arquitetura-arm-v0.md`](docs/arquitetura-arm-v0.md) — arquitetura da simulação: contrato, AMM, bots, RLP, clearing, risco, cenários e o que fica fora da v0.
+- [`docs/mapa-de-lacunas-e-roadmap.md`](docs/mapa-de-lacunas-e-roadmap.md) — o que falta para a mesa ser completa: negociação, algoritmos e infraestrutura, com roadmap v1/v2/v3 e critérios de pronto.
 - [`docs/escopo-indice-e-mesa-de-trade.md`](docs/escopo-indice-e-mesa-de-trade.md) — escopo inicial das duas perspectivas (Índice AKIN + mesa de trade), camadas de arquitetura, ordem de construção e riscos do desenho.
