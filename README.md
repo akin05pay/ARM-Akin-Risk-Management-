@@ -2,23 +2,36 @@
 
 Motor de back-end e integrações da **agroderi.broker**: a infraestrutura da mesa de trade nova da AKIN.
 
+> **SIMULAÇÃO.** Nada aqui opera dinheiro real, emite token ou oferece
+> instrumento financeiro. Valores de cenário são ilustrativos e PnL
+> simulado não é resultado esperado.
+
 ## O que é
 
-A arquitetura que orquestra, todos os dias, o que o preço da realidade do agricultor — medido pelo Índice AKIN — traz para o mercado: ordens, liquidez, equilíbrio e risco.
+A arquitetura que orquestra, todos os dias, o que o preço da realidade do agricultor — medido pelo Índice AKIN — traz para o mercado: ordens, liquidez, equilíbrio e risco. **AKIN mede, AgroDeri negocia**: o ARM consome a referência do Índice, não a produz.
 
-Peças previstas:
+Peças da v0:
 
-- **Bots de market making próprios** em cada smart contract / tipo de negociação aberta, com inventário de tokens e caixa, regras de cotação, limites de risco e kill switch.
-- **Automated Market Maker (AMM)** para liquidez inicial onde ainda não há contraparte.
-- **Clearing automatizado**: margem, marcação a mercado pelo Índice, chamada de margem, liquidação e fundo de garantia.
-- **Retail Liquidity Provider (RLP)**: atendimento do fluxo de varejo e provedores de liquidez, separados dos bots da casa.
-- **Risco e supervisão**: limites por participante e produto, circuit breaker, auditoria de ordens e separação entre quem calcula o índice, quem opera a mesa e quem guarda o caixa.
+- **Contrato** perpétuo/futuro com liquidação financeira contra a referência do Índice (exemplo: `ACAI-PERP`, lote de 100 kg), tick, margens e funding com teto.
+- **Bots de market making próprios** em cada contrato, identificados como bots da casa, com capital depositado (simulado), regra de cotação com skew de inventário, limites duros e kill switch.
+- **Automated Market Maker (AMM)** para liquidez inicial onde ainda não há contraparte, com impacto de preço e limite de inventário.
+- **Retail Liquidity Provider (RLP)**: atendimento do fluxo de varejo com melhoria de preço, conta e limites separados dos bots da casa.
+- **Clearing automatizado**: margem inicial/manutenção, marcação a mercado pela referência, funding, liquidação de quem fura a margem e fundo de garantia simulado.
+- **Risco e supervisão**: limites por ordem/participante/casa, circuit breaker em salto da referência e pausa da mesa.
 
 ## Estado
 
-- Repositório criado em 26/12/2026, do zero. **Nada aqui opera dinheiro real.**
-- Ordem objetiva e funcional: simulação primeiro — um produto, um tipo de contrato, bots em ambiente simulado contra o Índice em construção. Dinheiro real só depois que a curva se comportar e com decisão expressa.
+- Repositório criado em 26/12/2026, do zero. **v0 funcional em simulação** construída em 27/12/2026: código Python só com biblioteca padrão, três cenários determinísticos (dia normal, choque do físico, estresse de liquidez) e testes automatizados.
+- Ordem objetiva e funcional: simulação primeiro. Dinheiro real só depois que a referência do Índice aguentar, a curva se comportar e houver decisão expressa e caminho regulatório próprio.
+
+## Como rodar
+
+```sh
+python3 scripts/simular.py                  # cenários rotulados SIMULAÇÃO
+python3 -m unittest discover -s tests -v    # 13 testes
+```
 
 ## Comece por aqui
 
+- [`docs/arquitetura-arm-v0.md`](docs/arquitetura-arm-v0.md) — arquitetura da simulação: contrato, AMM, bots, RLP, clearing, risco, cenários e o que fica fora da v0.
 - [`docs/escopo-indice-e-mesa-de-trade.md`](docs/escopo-indice-e-mesa-de-trade.md) — escopo inicial das duas perspectivas (Índice AKIN + mesa de trade), camadas de arquitetura, ordem de construção e riscos do desenho.
