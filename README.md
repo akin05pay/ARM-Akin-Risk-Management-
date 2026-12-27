@@ -27,10 +27,19 @@ Peças da v1 (livro e matching):
 - **Vigilância e auditoria desde o nascimento**: wash/self-trade prevenido e alertado, cancelamento em massa como alerta para revisão, trilha ordem a ordem consultável.
 - **Market data simulado**: melhor bid/ask público, profundidade, último preço e VWAP da sessão.
 
+Peças da v2 (spreads, leilões e liquidez sob demanda):
+
+- **Contratos ligados** do mesmo produto em elos/praças/vencimentos diferentes (açaí produtor/varejo/Macapá/futuro safra), referências simuladas correlacionadas, livro e clearing por contrato.
+- **Ordem de spread atômica** entre elos, praças e calendário: as duas pernas executam ou nenhuma, margem com compensação parcial (haircut de 70%) e piso de stress.
+- **Leilões** de abertura, fechamento e volatilidade a preço único que maximiza volume; leilão sem cruzamento não produz marca.
+- **RFQ** com cotação firme, validade e alerta sem competição; **block trade registrado** dentro de banda da referência, publicado com atraso declarado.
+- **Bot Avellaneda-Stoikov** competindo com o bot da v0 fora da amostra (perdeu na primeira semente — reportado sem maquiagem), **funding dinâmico** com teto e soma-zero, **margem de portfólio** por cenários de stress escritos.
+
 ## Estado
 
 - Repositório criado em 26/12/2026, do zero. **v0 funcional em simulação** construída em 27/12/2026: código Python só com biblioteca padrão, três cenários determinísticos (dia normal, choque do físico, estresse de liquidez) e testes automatizados.
 - **v1 (livro e matching) construída localmente em 27/12/2026**, seguindo o roadmap: livro preço-tempo, tipos de ordem, participantes simulados, provedores no livro, vigilância/trilha e três cenários novos determinísticos.
+- **v2 (spreads, leilões e liquidez sob demanda) construída localmente em 27/12/2026**: contratos ligados, spread atômico, leilões de preço único, RFQ/block registrado, bot avançado, funding dinâmico, margem de portfólio/stress e cinco cenários determinísticos. Pendência explícita da v2: execução fatiada TWAP/VWAP/POV e iceberg com regra.
 - Ordem objetiva e funcional: simulação primeiro. Dinheiro real só depois que a referência do Índice aguentar, a curva se comportar e houver decisão expressa e caminho regulatório próprio.
 
 ## Como rodar
@@ -38,11 +47,13 @@ Peças da v1 (livro e matching):
 ```sh
 python3 scripts/simular.py                  # cenários v0 rotulados SIMULAÇÃO
 python3 scripts/simular_v1.py               # cenários v1: livro e matching
-python3 -m unittest discover -s tests -v    # suíte completa v0+v1
+python3 scripts/simular_v2.py               # cenários v2: spreads/leilões/RFQ
+python3 -m unittest discover -s tests -v    # suíte completa v0+v1+v2
 ```
 
 ## Comece por aqui
 
+- [`docs/arm-v2-spreads-leiloes-rfq.md`](docs/arm-v2-spreads-leiloes-rfq.md) — v2: contratos ligados, spread atômico e margem de compensação, leilões de preço único, RFQ/block, bot Avellaneda-Stoikov, funding dinâmico, margem de portfólio/stress e o que continua fora.
 - [`docs/arm-v1-livro-e-matching.md`](docs/arm-v1-livro-e-matching.md) — v1: livro de ofertas, matching preço-tempo, semântica das ordens, provedores no livro, vigilância/trilha e o que continua fora.
 - [`docs/arquitetura-arm-v0.md`](docs/arquitetura-arm-v0.md) — arquitetura da simulação: contrato, AMM, bots, RLP, clearing, risco, cenários e o que fica fora da v0.
 - [`docs/mapa-de-lacunas-e-roadmap.md`](docs/mapa-de-lacunas-e-roadmap.md) — o que falta para a mesa ser completa: negociação, algoritmos e infraestrutura, com roadmap v1/v2/v3 e critérios de pronto.

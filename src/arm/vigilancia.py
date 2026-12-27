@@ -80,6 +80,13 @@ class Vigilancia:
                                  detalhe: str) -> AlertaVigilancia:
         return self._alertar(passo, "wash_prevenido", participante, detalhe)
 
+    def registrar_alerta(self, passo: int, tipo: str, participante: str,
+                         detalhe: str) -> AlertaVigilancia:
+        """Alerta genérico da v2: block_fora_da_banda, rfq_sem_competicao,
+        rfq_expirada, spread_rejeitado, leilao_sem_negocio etc.
+        Alerta é registro para revisão, nunca acusação automática."""
+        return self._alertar(passo, tipo, participante, detalhe)
+
     def registrar_cancelamento(self, passo: int, participante: str,
                                contratos: int) -> AlertaVigilancia | None:
         """Cancelamento voluntário de ordem descansando (não conta refresh
