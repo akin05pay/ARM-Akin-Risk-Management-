@@ -35,11 +35,20 @@ Peças da v2 (spreads, leilões e liquidez sob demanda):
 - **RFQ** com cotação firme, validade e alerta sem competição; **block trade registrado** dentro de banda da referência, publicado com atraso declarado.
 - **Bot Avellaneda-Stoikov** competindo com o bot da v0 fora da amostra (perdeu na primeira semente — reportado sem maquiagem), **funding dinâmico** com teto e soma-zero, **margem de portfólio** por cenários de stress escritos.
 
+Peças da v3 (opções, volatilidade e hedge dinâmico):
+
+- **Opções europeias call/put** com liquidação financeira contra a média da referência no período (nunca um dia fino), prêmio pago na entrada, margem do lançador por stress e contingência de referência escrita.
+- **Precificação Black-76 e gregas** testadas por diferenças finitas; **superfície de volatilidade** por tenor/moneyness com estrutura elo/praça/regime, origem registrada (hipótese × negócios) e checagens de não-arbitragem — dispersão não é volatilidade.
+- **Theta perecível**: decaimento decomposto em financeiro + deterioração comercial S(t,X) do lote, parâmetros ilustrativos rotulados.
+- **Hedge dinâmico** delta no livro do subjacente, com custo e erro reportados em mercado calmo e em salto; **cascata de inadimplência** na ordem margem → contribuição do inadimplente → capital da casa → fundo mutualizado → ADL por último.
+- **Swap** fixo × média e **barter** razão de troca produto × insumo em simulação; **execução fatiada TWAP/VWAP/POV e iceberg** declarado (pendência da v2) integrados ao livro.
+
 ## Estado
 
 - Repositório criado em 26/12/2026, do zero. **v0 funcional em simulação** construída em 27/12/2026: código Python só com biblioteca padrão, três cenários determinísticos (dia normal, choque do físico, estresse de liquidez) e testes automatizados.
 - **v1 (livro e matching) construída localmente em 27/12/2026**, seguindo o roadmap: livro preço-tempo, tipos de ordem, participantes simulados, provedores no livro, vigilância/trilha e três cenários novos determinísticos.
 - **v2 (spreads, leilões e liquidez sob demanda) construída localmente em 27/12/2026**: contratos ligados, spread atômico, leilões de preço único, RFQ/block registrado, bot avançado, funding dinâmico, margem de portfólio/stress e cinco cenários determinísticos. Pendência explícita da v2: execução fatiada TWAP/VWAP/POV e iceberg com regra.
+- **v3 (opções, volatilidade e hedge dinâmico) construída localmente em 27/12/2026**: opções europeias contra média do período, Black-76/gregas, superfície de volatilidade, theta perecível, hedge dinâmico, cascata de inadimplência, swap/barter, execução fatiada/iceberg (pendência da v2 fechada) e seis cenários determinísticos; suíte completa com 80 testes.
 - Ordem objetiva e funcional: simulação primeiro. Dinheiro real só depois que a referência do Índice aguentar, a curva se comportar e houver decisão expressa e caminho regulatório próprio.
 
 ## Como rodar
@@ -48,11 +57,13 @@ Peças da v2 (spreads, leilões e liquidez sob demanda):
 python3 scripts/simular.py                  # cenários v0 rotulados SIMULAÇÃO
 python3 scripts/simular_v1.py               # cenários v1: livro e matching
 python3 scripts/simular_v2.py               # cenários v2: spreads/leilões/RFQ
-python3 -m unittest discover -s tests -v    # suíte completa v0+v1+v2
+python3 scripts/simular_v3.py               # cenários v3: opções/vol/hedge/cascata
+python3 -m unittest discover -s tests -v    # suíte completa v0+v1+v2+v3 (80 testes)
 ```
 
 ## Comece por aqui
 
+- [`docs/arm-v3-opcoes-volatilidade-hedge.md`](docs/arm-v3-opcoes-volatilidade-hedge.md) — v3: opções contra média do período, Black-76/gregas, superfície de volatilidade, theta perecível, hedge dinâmico, cascata de inadimplência, swap/barter, execução fatiada/iceberg e o que continua fora.
 - [`docs/arm-v2-spreads-leiloes-rfq.md`](docs/arm-v2-spreads-leiloes-rfq.md) — v2: contratos ligados, spread atômico e margem de compensação, leilões de preço único, RFQ/block, bot Avellaneda-Stoikov, funding dinâmico, margem de portfólio/stress e o que continua fora.
 - [`docs/arm-v1-livro-e-matching.md`](docs/arm-v1-livro-e-matching.md) — v1: livro de ofertas, matching preço-tempo, semântica das ordens, provedores no livro, vigilância/trilha e o que continua fora.
 - [`docs/arquitetura-arm-v0.md`](docs/arquitetura-arm-v0.md) — arquitetura da simulação: contrato, AMM, bots, RLP, clearing, risco, cenários e o que fica fora da v0.
